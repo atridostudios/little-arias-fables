@@ -6,4 +6,4 @@ An interactive picture book for children aged 6 to 9, by Atrido Studios. Childre
 
 This repository holds only the built website, served by GitHub Pages. The site has no ads, analytics, accounts or cookies; progress is saved only in the visitor's browser.
 
-© Atrido Studios. All rights reserved.
+© 2026 Atrido Studios FZ-LLC. All rights reserved: this is not open source. See [LICENSE](LICENSE), the parts [made by others](THIRD-PARTY.md), and our [copyright page](https://www.atridostudios.com/copyright/) for permission or to report a copy.
