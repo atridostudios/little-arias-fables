@@ -1,3 +1,6 @@
+/*! Little Aria's Fables. Copyright (c) 2026 Atrido Studios FZ-LLC. All rights reserved.
+ * Not open source: please don't copy, publish or sell it. https://www.atridostudios.com/copyright/
+ * Parts made by others: https://github.com/atridostudios/little-arias-fables/blob/main/THIRD-PARTY.md */
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0])},0,[1]);
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0]);var n=r(d[1]);(0,r(d[2]).renderRootComponent)(n.App)},1,[2,5,765]);
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0]),r(d[1])},2,[3,4]);

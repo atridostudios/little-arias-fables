@@ -1,3 +1,31 @@
+/*! Little Aria's Fables. Copyright (c) 2026 Atrido Studios FZ-LLC. All rights reserved.
+ * Not open source: please don't copy, publish or sell it. https://www.atridostudios.com/copyright/
+ * Parts made by others: https://github.com/atridostudios/little-arias-fables/blob/main/THIRD-PARTY.md */
+/*official-address*/(function guard(official, home) {
+const list = location.ancestorOrigins;
+const around = list ? Array.from(list) : document.referrer ? [document.referrer] : [];
+if (official({ url: location.href, framed: window.top !== window.self, around })) return;
+document.body.innerHTML = `
+<main style="position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px;box-sizing:border-box;text-align:center;background:#fff6ea;color:#4a2f6b;font-family:ui-rounded,'SF Pro Rounded',Nunito,system-ui,-apple-system,sans-serif">
+<svg viewBox="0 0 120 84" style="width:min(150px,28vh);margin-top:auto;flex-shrink:0" aria-hidden="true"><path d="M60 18C46 6 24 4 6 8v60c18-4 40-2 54 10 14-12 36-14 54-10V8C96 4 74 6 60 18Z" fill="#9b6bd3" stroke="#4a2f6b" stroke-width="4" stroke-linejoin="round"/><path d="M60 20C48 11 30 9 14 12v48c16-3 34-1 46 8 12-9 30-11 46-8V12C90 9 72 11 60 20Z" fill="#fffdf8"/><path d="M60 20v48" stroke="#d9c4ee" stroke-width="3"/><path d="m88 26 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffc93c"/></svg>
+<h1 style="margin:0;font-size:clamp(24px,6vmin,38px);line-height:1.15">Read the official book</h1>
+<p style="margin:0;max-width:34ch;font-size:18px;line-height:1.45;text-wrap:balance">This page isn't from Atrido Studios. The real Little Aria's Fables is free and has no ads.</p>
+<a href="${home}" target="_top" id="official-link" style="flex-shrink:0;display:inline-flex;align-items:center;min-height:64px;padding:0 32px;margin:6px 0;border-radius:999px;background:#7a48b8;color:#fff;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #4a2f6b">Open the real book</a>
+<p style="margin:0 0 auto;max-width:100%;font-size:15px;overflow-wrap:anywhere">${home.replace('https://', '')}</p>
+</main>`;
+throw new Error(`Not an official address of Little Aria's Fables. Read it at ${home}`);
+})(function isOfficialPlace({ url, framed, around }) {
+const HOSTS = ['atridostudios.github.io', 'atridostudios-github-io.translate.goog', 'atridostudios.com'];
+const ours = (address) => {
+let at;
+try { at = new URL(address); } catch { return false; }
+const host = at.hostname.toLowerCase().replace(/\.$/, '');
+if (HOSTS.includes(host) || host.endsWith('.atridostudios.com')) return true;
+return at.port !== '' && (/^(localhost|\[::1\]|.+\.(localhost|local))$/.test(host) ||
+/^(127|10)\.\d+\.\d+\.\d+$|^192\.168\.\d+\.\d+$|^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(host));
+};
+return ours(url) && (!framed || (around.length > 0 && around.every(ours)));
+},"https://atridostudios.github.io/little-arias-fables/");/*official-address-end*/
 var __BUNDLE_START_TIME__=globalThis.nativePerformanceNow?nativePerformanceNow():Date.now(),__DEV__=false,process=globalThis.process||{},__METRO_GLOBAL_PREFIX__='';process.env=process.env||{};process.env.NODE_ENV=process.env.NODE_ENV||"production";
 !(function(e){'use strict';const t=__METRO_GLOBAL_PREFIX__;e[`${t}__d`]||(e[`${t}__r`]=l,e[`${t}__d`]=function(e,t,n){if(r.has(t))return;const i={dependencyMap:n,factory:e,hasError:!1,importedAll:o,importedDefault:o,isInitialized:!1,publicModule:{exports:{}}};r.set(t,i)},e[`${t}__c`]=i,e[`${t}__registerSegment`]=function(e,t,o){s[e]=t,o&&o.forEach(t=>{r.has(t)||f.has(t)||f.set(t,e)})});var r=i();const o={},{hasOwnProperty:n}={};function i(){return r=new Map}function l(e,t){if(null===e)throw new Error('Cannot find module');const o=r.get(e);return o&&o.isInitialized?o.publicModule.exports:c(e,o,t)}function u(e,t){if(r.has(e)&&r.get(e)?.importedDefault!==o)return r.get(e).importedDefault;const n=l(e,t),i=n&&n.__esModule?n.default:n;return r.get(e).importedDefault=i}function d(e,t){if(r.has(e)&&r.get(e)?.importedAll!==o)return r.get(e).importedAll;if(null!=e&&!r.has(e)&&!s[f.get(e)??0])throw h(e,t);const i=l(e,t);let u;if(i&&i.__esModule)u=i;else{if(u={},i)for(const e in i)n.call(i,e)&&(u[e]=i[e]);u.default=i}return r.get(e).importedAll=u}l.importDefault=u,l[Symbol.for('expo.require')]=!0,l.importAll=d,l.context=function(){throw new Error('The experimental Metro feature `require.context` is not enabled in your project.')},l.resolveWeak=function(){throw new Error('require.resolveWeak cannot be called dynamically.')},l.unguarded=function(e,t){const o=r.get(e);return o&&o.isInitialized?o.publicModule.exports:p(e,o,t)};let a=!1;function c(t,r,o){if(!a&&e.ErrorUtils){let n;a=!0;try{n=p(t,r,o)}catch(t){e.ErrorUtils.reportFatalError(t)}return a=!1,n}return p(t,r,o)}l.unpackModuleId=function(e){if('number'!=typeof e)throw new Error('Module ID must be a number in unpackModuleId.');return{segmentId:e>>>16,localId:65535&e}},l.packModuleId=function(e){return(e.segmentId<<16)+e.localId};const s=[],f=new Map;function p(t,o,n){if(!o&&s.length>0){const e=f.get(t)??0,n=s[e];null!=n&&(n(t),o=r.get(t),f.delete(t))}if(!o)throw h(t,n);if(o.hasError)throw o.error;o.isInitialized=!0;const{factory:i,dependencyMap:a}=o;try{const r=o.publicModule;return r.id=t,i?.(e,l,u,d,r,r.exports,a),o.factory=void 0,o.dependencyMap=void 0,r.exports}catch(e){throw o.hasError=!0,o.error=e,o.isInitialized=!1,o.publicModule.exports=void 0,e}}function h(e,t){return Error('Requiring unknown module "'+(e??t??"[unknown optional import]")+'".')}})('undefined'!=typeof globalThis?globalThis:'undefined'!=typeof global?global:'undefined'!=typeof window?window:this);
 !(function(e){e.$$require_external="undefined"!=typeof require?e=>require(e):()=>null})('undefined'!=typeof globalThis?globalThis:'undefined'!=typeof global?global:'undefined'!=typeof window?window:this);

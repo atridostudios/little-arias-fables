@@ -1,0 +1,17 @@
+name: Check
+
+# Fails when a new build was copied in without running `node protect.mjs`.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  protected:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node protect.mjs --check
